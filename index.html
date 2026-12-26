@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEURAL // OS — Everything About Artificial Intelligence</title>
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="NEURAL // OS — Everything About Artificial Intelligence" />
+  <meta name="description" content="Explore LLMs, Computer Vision, Diffusion Engines, Robotics, and test how AI thinks in real time with an interactive neural tokenizer." />
+  <meta name="theme-color" content="#ffdd00" />
+
+  <!-- Custom SVG Browser Tab Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000000'/%3E%3Crect x='6' y='6' width='52' height='52' rx='6' fill='none' stroke='%23ffdd00' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='26' fill='%23ffdd00'%3EAI%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NEURAL // OS" />
+  <meta property="og:title" content="NEURAL // OS — Everything About Artificial Intelligence" />
+  <meta property="og:description" content="Interactive AI architecture showcase: explore LLMs, Machine Vision, Diffusion, Robotics, and watch a live token simulator in action." />
+  <meta property="og:image" content="./preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- X (Twitter) Large Preview Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NEURAL // OS — Everything About Artificial Intelligence" />
+  <meta name="twitter:description" content="Interactive AI architecture showcase: explore LLMs, Machine Vision, Diffusion, Robotics, and watch a live token simulator in action." />
+  <meta name="twitter:image" content="./preview.png" />
+
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0b0d;
+      --surface-2: #141418;
+      --border: #222226;
+      --yellow: #ffdd00;
+      --white: #ffffff;
+      --muted: #8e8e93;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--sans);
+      scroll-behavior: smooth;
+    }
+
+    body { overflow-x: hidden; }
+
+    .promo-strip {
+      background: var(--yellow);
+      color: #000;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 0.55rem 1rem;
+      position: relative;
+      z-index: 120;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 62px;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: -0.05em;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .logo-badge {
+      background: var(--yellow);
+      color: #000;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 0.15rem 0.45rem;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .pill-btn {
+      background: #141418;
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .pill-btn:hover, .pill-btn.active {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+
+    .hero-banner {
+      min-height: 86vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 70% 50%, #191920 0%, #000000 72%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .hero-banner { grid-template-columns: 1fr; }
+    }
+
+    .hero-content {
+      padding: 5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(3.2rem, 6.5vw, 5.8rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-content h1 span { color: var(--yellow); }
+
+    .hero-content p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.6;
+      max-width: 490px;
+      margin-bottom: 2.2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #000;
+      font-family: var(--mono);
+      font-weight: 900;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1rem 1.9rem;
+      border: none;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-yellow:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1rem 1.9rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+
+    #hero-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .category-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab {
+      background: #000;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.6rem 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      color: var(--white);
+      border-color: #444;
+    }
+
+    .tab.active {
+      background: var(--yellow);
+      color: #000;
+      border-color: var(--yellow);
+    }
+
+    .live-count {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .catalog-section { border-bottom: 1px solid var(--border); }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 1024px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .catalog-grid { grid-template-columns: 1fr; }
+    }
+
+    .ai-card {
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .ai-card:hover { background: var(--surface-2); }
+
+    .ai-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--yellow);
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ai-card:hover::before { width: 100%; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .card-badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      background: #18181c;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      color: #d1d1d6;
+    }
+
+    .card-art {
+      height: 150px;
+      background: #060608;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      font-family: var(--mono);
+    }
+
+    .ai-card h3 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .ai-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+
+    .card-footer span {
+      color: var(--yellow);
+      font-weight: 800;
+    }
+
+    .split-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 880px) {
+      .split-banner { grid-template-columns: 1fr; }
+    }
+
+    .split-left {
+      padding: 4.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .split-left h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      margin-bottom: 1rem;
+    }
+
+    .split-left p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+      max-width: 460px;
+    }
+
+    .split-right {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #050507;
+    }
+
+    .sandbox {
+      border: 1px solid var(--border);
+      background: #0b0b0e;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .sandbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--yellow);
+    }
+
+    .prompt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .p-chip {
+      background: #15151a;
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .p-chip:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .token-stream {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      min-height: 135px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #d4d4d8;
+    }
+
+    .token-pill {
+      display: inline-block;
+      background: rgba(255, 221, 0, 0.14);
+      border: 1px solid rgba(255, 221, 0, 0.4);
+      color: var(--yellow);
+      padding: 0.05rem 0.4rem;
+      margin: 0.12rem;
+      border-radius: 3px;
+      animation: popToken 0.25s ease-out;
+    }
+
+    @keyframes popToken {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #0d0d10;
+      border: 1px solid var(--yellow);
+      max-width: 620px;
+      width: 100%;
+      padding: 2.25rem;
+      border-radius: 10px;
+      position: relative;
+      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalIn {
+      from { transform: translateY(20px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-family: var(--mono);
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .modal-box h3 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .modal-box p {
+      color: #c7c7cc;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-specs {
+      background: #000;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--yellow);
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-strip">
+    FREE KNOWLEDGE // 100% NEURAL WEIGHTS // ZERO HUMAN MARKETING FLUFF
+  </div>
+
+  <header>
+    <a href="#" class="logo">NEURAL<span class="logo-badge">OS</span></a>
+    <ul class="nav-links">
+      <li><a href="#catalog">LLMs</a></li>
+      <li><a href="#catalog">Computer Vision</a></li>
+      <li><a href="#catalog">Diffusion</a></li>
+      <li><a href="#catalog">Robotics</a></li>
+      <li><a href="#sandbox">Live Brain</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="pill-btn" id="sound-toggle">SFX: OFF</button>
+      <a href="#sandbox" class="btn-yellow" style="padding: 0.5rem 1rem; font-size: 0.75rem;">Test AI</a>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div class="hero-content">
+      <div class="eyebrow">// NEXT-GEN INTELLIGENCE ARCHIVE</div>
+      <h1>Your Brain,<br><span>Upgraded.</span></h1>
+      <p>
+        Everything you need to know about Artificial Intelligence—packaged like precision-engineered hardware. Explore neural networks, generative models, and autonomous robots without the boring textbook lectures.
+      </p>
+      <div class="cta-group">
+        <a href="#catalog" class="btn-yellow">Explore All AI Tech</a>
+        <a href="#sandbox" class="btn-outline">Launch Token Simulator</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+  </section>
+
+  <div class="category-bar" id="catalog">
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="tab active" data-cat="all">All Systems (6)</button>
+      <button class="tab" data-cat="language">Language & Code</button>
+      <button class="tab" data-cat="visual">Vision & Art</button>
+      <button class="tab" data-cat="physical">Hardware & Future</button>
+    </div>
+    <div class="live-count" id="showing-label">CLICK ANY MODULE TO INSPECT FULL SPECS</div>
+  </div>
+
+  <section class="catalog-section">
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </section>
+
+  <section class="split-banner" id="sandbox">
+    <div class="split-left">
+      <div class="eyebrow">// INTERACTIVE LAB</div>
+      <h2>See How AI Actually Thinks.</h2>
+      <p>
+        AI doesn't read sentences like humans do. It chops words into numbered <strong>tokens</strong>, calculates probability weights across billions of connections, and predicts the smartest next piece in milliseconds. Click a prompt on the right to watch it live.
+      </p>
+      <div>
+        <button class="btn-yellow" onclick="triggerRandomPrompt()">Run Random AI Thought</button>
+      </div>
+    </div>
+
+    <div class="split-right">
+      <div class="sandbox">
+        <div class="sandbox-header">
+          <span>NEURAL TOKENIZER & INFERENCE ENGINE</span>
+          <span id="latency-tag">LATENCY: 0.0ms</span>
+        </div>
+
+        <div class="prompt-pills">
+          <button class="p-chip" onclick="runTokenizer('How do neural networks learn?')">How do neural networks learn?</button>
+          <button class="p-chip" onclick="runTokenizer('Can AI build a 3D video game?')">Can AI build a 3D video game?</button>
+          <button class="p-chip" onclick="runTokenizer('What is Artificial General Intelligence?')">What is AGI?</button>
+        </div>
+
+        <div class="token-stream" id="token-output">
+          Click any prompt button above to watch the AI slice text into tokens and compute an answer...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>NEURAL // OS — BUILT FOR CURIOUS HUMANS & FUTURE ROBOTS</div>
+    <button class="btn-outline" style="padding: 0.6rem 1.2rem; font-size: 0.75rem;" onclick="window.scrollTo({top:0, behavior:'smooth'})">BACK TO TOP ↑</button>
+  </footer>
+
+  <div class="modal-backdrop" id="spec-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="close-modal">ESC / CLOSE</button>
+      <div class="eyebrow" id="m-tag">// MODULE SPECS</div>
+      <h3 id="m-title">Title</h3>
+      <p id="m-desc">Description</p>
+      <div class="modal-specs" id="m-specs">Specs</div>
+    </div>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    let sfxOn = false;
+    const soundBtn = document.getElementById('sound-toggle');
+
+    function clickSfx(freq = 600, len = 0.03) {
+      if (!sfxOn) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + len);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + len);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + len);
+    }
+
+    soundBtn.addEventListener('click', () => {
+      sfxOn = !sfxOn;
+      soundBtn.textContent = sfxOn ? 'SFX: ON' : 'SFX: OFF';
+      soundBtn.classList.toggle('active', sfxOn);
+      if (sfxOn) clickSfx(820, 0.04);
+    });
+
+    const heroCanvas = document.getElementById('hero-canvas');
+    const hCtx = heroCanvas.getContext('2d');
+    let hw, hh, mx = 0, my = 0;
+
+    function resizeHero() {
+      hw = heroCanvas.width = heroCanvas.offsetWidth;
+      hh = heroCanvas.height = heroCanvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeHero);
+    resizeHero();
+
+    heroCanvas.addEventListener('mousemove', (e) => {
+      const r = heroCanvas.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+
+    const cubeVerts = [
+      [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+      [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+    ];
+    const cubeEdges = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7]
+    ];
+
+    function animateHero(t) {
+      hCtx.clearRect(0, 0, hw, hh);
+      const cx = hw / 2;
+      const cy = hh / 2;
+      const size = Math.min(hw, hh) * 0.24;
+
+      const ay = t * 0.0007 + mx * 0.9;
+      const ax = t * 0.0005 + my * 0.9;
+
+      hCtx.strokeStyle = 'rgba(255, 221, 0, 0.18)';
+      hCtx.lineWidth = 1;
+      hCtx.beginPath();
+      hCtx.arc(cx, cy, size * 1.55, 0, Math.PI * 2);
+      hCtx.stroke();
+
+      [1, 0.52].forEach((scaleMult, layerIdx) => {
+        const dir = layerIdx === 0 ? 1 : -1.4;
+        const proj = cubeVerts.map(([x, y, z]) => {
+          const x1 = x * Math.cos(ay * dir) - z * Math.sin(ay * dir);
+          const z1 = z * Math.cos(ay * dir) + x * Math.sin(ay * dir);
+          const y2 = y * Math.cos(ax * dir) - z1 * Math.sin(ax * dir);
+          const z2 = z1 * Math.cos(ax * dir) + y * Math.sin(ax * dir);
+          const p = 3.2 / (3.2 + z2 * 0.5);
+          return {
+            x: cx + x1 * size * scaleMult * p,
+            y: cy + y2 * size * scaleMult * p
+          };
+        });
+
+        hCtx.strokeStyle = layerIdx === 0 ? '#ffdd00' : 'rgba(255,255,255,0.45)';
+        hCtx.lineWidth = layerIdx === 0 ? 2 : 1.2;
+        cubeEdges.forEach(([a, b]) => {
+          hCtx.beginPath();
+          hCtx.moveTo(proj[a].x, proj[a].y);
+          hCtx.lineTo(proj[b].x, proj[b].y);
+          hCtx.stroke();
+        });
+
+        if (layerIdx === 0) {
+          proj.forEach(pt => {
+            hCtx.fillStyle = '#ffdd00';
+            hCtx.fillRect(pt.x - 3.5, pt.y - 3.5, 7, 7);
+          });
+        }
+      });
+
+      requestAnimationFrame(animateHero);
+    }
+    requestAnimationFrame(animateHero);
+
+    const aiModules = [
+      {
+        id: 'llm',
+        cat: 'language',
+        tag: '01 // LANGUAGE & REASONING',
+        badge: 'TRANSFORMER',
+        title: 'Large Language Models',
+        short: 'Reads billions of pages, writes clean code, solves math, and reasons step-by-step.',
+        full: 'Large Language Models (LLMs) use the Transformer architecture and Self-Attention to understand context across huge documents. Instead of memorizing fixed answers, they predict the most logical sequence of tokens to write software, explain science, or brainstorm ideas.',
+        specs: 'ARCHITECTURE: Decoder-Only Transformer // CONTEXT: Up to 2M Tokens // TRAINING: Next-Token Prediction + RLHF',
+        visualType: 'wave'
+      },
+      {
+        id: 'vision',
+        cat: 'visual',
+        tag: '02 // REAL-TIME PERCEPTION',
+        badge: 'COMPUTER VISION',
+        title: 'Machine Vision',
+        short: 'Turns raw camera pixels into 3D spatial maps for self-driving cars and medical scans.',
+        full: 'Computer Vision models break images into grids of patches, detecting edges, shapes, depth, and motion in milliseconds. This powers autonomous vehicles, augmented reality headsets, robotics navigation, and early disease detection.',
+        specs: 'ARCHITECTURE: Vision Transformer (ViT) & CNN // SPEED: 120+ FPS Real-Time Object Tracking',
+        visualType: 'radar'
+      },
+      {
+        id: 'diffusion',
+        cat: 'visual',
+        tag: '03 // SYNTHETIC CREATION',
+        badge: 'GENERATIVE AI',
+        title: 'Diffusion Engines',
+        short: 'Sculpts photorealistic images, cinema video, music, and 3D assets out of static noise.',
+        full: 'Diffusion models learn by watching images slowly dissolve into random TV static—and then learning how to reverse the process. Given a text description, they gradually carve crisp details out of pure noise.',
+        specs: 'ARCHITECTURE: Latent Diffusion + DiT // OUTPUTS: 4K Images, Video, Spatial Audio, 3D Meshes',
+        visualType: 'matrix'
+      },
+      {
+        id: 'agents',
+        cat: 'language',
+        tag: '04 // AUTONOMOUS WORKFLOWS',
+        badge: 'AGENTIC AI',
+        title: 'Autonomous Agents',
+        short: 'AI that doesn’t just chat—it plans tasks, uses browsers, runs code, and checks its own work.',
+        full: 'Agentic AI wraps a reasoning model inside a feedback loop with real tools. It can break a big goal into smaller steps, execute code, search live data, spot its own mistakes, and finish complex projects independently.',
+        specs: 'CAPABILITIES: Multi-Step Planning, Tool Calling, Self-Correction Loops, Persistent Memory',
+        visualType: 'nodes'
+      },
+      {
+        id: 'robotics',
+        cat: 'physical',
+        tag: '05 // EMBODIED INTELLIGENCE',
+        badge: 'ROBOTICS',
+        title: 'Physical Robots',
+        short: 'Pairs AI brains with motors and tactile sensors so machines can walk and build in the real world.',
+        full: 'Embodied AI trains virtual robots inside high-speed physics simulations for millions of simulated years before transferring those reflexes into real humanoid and industrial hardware.',
+        specs: 'TRAINING: Sim-to-Real Reinforcement Learning // SENSORS: LiDAR, Stereo Vision, Force Torque',
+        visualType: 'bars'
+      },
+      {
+        id: 'edge',
+        cat: 'physical',
+        tag: '06 // POCKET SILICON',
+        badge: 'TINYML & EDGE',
+        title: 'On-Device Edge AI',
+        short: 'Compresses neural networks onto tiny chips and phones that run offline with zero cloud delay.',
+        full: 'Through quantization and distillation, giant neural networks are shrunk down to run directly on smartphone NPUs and tiny microcontrollers—keeping your data private and responding instantaneously without internet.',
+        specs: 'PRECISION: 4-Bit Quantized Weights // HARDWARE: Neural Processing Units (NPUs) & Microcontrollers',
+        visualType: 'pulse'
+      }
+    ];
+
+    const gridEl = document.getElementById('catalog-grid');
+
+    function renderCatalog(filter = 'all') {
+      gridEl.innerHTML = '';
+      const filtered = filter === 'all' ? aiModules : aiModules.filter(m => m.cat === filter);
+
+      filtered.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'ai-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="card-tag">${item.tag}</span>
+              <span class="card-badge">${item.badge}</span>
+            </div>
+            <div class="card-art">
+              <canvas id="art-${item.id}" width="320" height="150" style="width:100%; height:100%;"></canvas>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.short}</p>
+          </div>
+          <div class="card-footer">
+            <span>INSPECT ARCHITECTURE →</span>
+            <div>0${idx + 1}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(item));
+        card.addEventListener('mouseenter', () => clickSfx(520 + idx * 45, 0.025));
+        gridEl.appendChild(card);
+      });
+    }
+
+    renderCatalog('all');
+
+    document.querySelectorAll('#filter-tabs .tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#filter-tabs .tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        clickSfx(700, 0.035);
+        renderCatalog(tab.dataset.cat);
+      });
+    });
+
+    function animateCards(now) {
+      aiModules.forEach(item => {
+        const c = document.getElementById(`art-${item.id}`);
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#ffdd00';
+        ctx.fillStyle = '#ffdd00';
+        ctx.lineWidth = 1.6;
+
+        if (item.visualType === 'wave') {
+          ctx.beginPath();
+          for (let x = 0; x < w; x += 6) {
+            const y = h / 2 + Math.sin(x * 0.04 + now * 0.005) * 28 * Math.sin(x / w * Math.PI);
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        } else if (item.visualType === 'radar') {
+          const r = 46;
+          ctx.strokeStyle = 'rgba(255,221,0,0.3)';
+          ctx.beginPath(); ctx.arc(w/2, h/2, r, 0, Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(w/2, h/2, r*0.55, 0, Math.PI*2); ctx.stroke();
+          const a = now * 0.003;
+          ctx.strokeStyle = '#ffdd00';
+          ctx.beginPath(); ctx.moveTo(w/2, h/2); ctx.lineTo(w/2 + Math.cos(a)*r, h/2 + Math.sin(a)*r); ctx.stroke();
+        } else if (item.visualType === 'matrix') {
+          for (let gx = 40; gx < w - 30; gx += 24) {
+            for (let gy = 25; gy < h - 20; gy += 24) {
+              const alpha = (Math.sin(gx * 0.1 + gy * 0.1 + now * 0.004) + 1) * 0.45;
+              ctx.fillStyle = `rgba(255, 221, 0, ${alpha})`;
+              ctx.fillRect(gx, gy, 8, 8);
+            }
+          }
+        } else if (item.visualType === 'nodes') {
+          const pts = [[70,45],[160,35],[250,55],[110,110],[210,105]];
+          ctx.strokeStyle = 'rgba(255,221,0,0.35)';
+          pts.forEach((p1, i) => pts.forEach((p2, j) => {
+            if (i < j) { ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); }
+          }));
+          pts.forEach((p, idx) => {
+            const pulse = 4 + Math.sin(now * 0.006 + idx) * 2;
+            ctx.fillStyle = '#ffdd00';
+            ctx.beginPath(); ctx.arc(p[0], p[1], pulse, 0, Math.PI*2); ctx.fill();
+          });
+        } else if (item.visualType === 'bars') {
+          for (let i = 0; i < 12; i++) {
+            const bh = 20 + Math.abs(Math.sin(now * 0.004 + i * 0.6)) * 85;
+            ctx.fillStyle = i % 2 === 0 ? '#ffdd00' : '#333';
+            ctx.fillRect(45 + i * 20, h - 20 - bh, 12, bh);
+          }
+        } else {
+          const r = ((now * 0.05) % 60) + 10;
+          ctx.strokeStyle = `rgba(255, 221, 0, ${1 - r / 70})`;
+          ctx.beginPath(); ctx.arc(w/2, h/2, r, 0, Math.PI*2); ctx.stroke();
+          ctx.fillRect(w/2 - 12, h/2 - 12, 24, 24);
+        }
+      });
+      requestAnimationFrame(animateCards);
+    }
+    requestAnimationFrame(animateCards);
+
+    const modal = document.getElementById('spec-modal');
+    function openModal(item) {
+      clickSfx(880, 0.05);
+      document.getElementById('m-tag').textContent = item.tag;
+      document.getElementById('m-title').textContent = item.title;
+      document.getElementById('m-desc').textContent = item.full;
+      document.getElementById('m-specs').textContent = item.specs;
+      modal.classList.add('open');
+    }
+
+    document.getElementById('close-modal').addEventListener('click', () => {
+      clickSfx(400, 0.03);
+      modal.classList.remove('open');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    const responses = {
+      "How do neural networks learn?": "Neural networks make millions of guesses on training data, measure how wrong each guess is, and adjust billions of internal weights backward (backpropagation) until patterns lock in.",
+      "Can AI build a 3D video game?": "Yes—modern coding models write Three.js or WebGL physics engines, generate 3D meshes and textures, compose sound effects, and debug game loops in real time.",
+      "What is Artificial General Intelligence?": "AGI refers to future AI systems capable of learning and solving any intellectual task a human can—combining memory, reasoning, science, and physical robotics."
+    };
+
+    function runTokenizer(promptText) {
+      clickSfx(760, 0.04);
+      const out = document.getElementById('token-output');
+      const lat = document.getElementById('latency-tag');
+      const words = promptText.split(' ');
+      out.innerHTML = '<div style="color:#8e8e93; margin-bottom:0.5rem;">// STEP 1: SLICING INPUT INTO TOKENS</div>';
+
+      words.forEach((word, i) => {
+        setTimeout(() => {
+          const span = document.createElement('span');
+          span.className = 'token-pill';
+          span.textContent = `${word} [${1024 + i * 73}]`;
+          out.appendChild(span);
+          clickSfx(500 + i * 60, 0.02);
+        }, i * 110);
+      });
+
+      setTimeout(() => {
+        lat.textContent = `LATENCY: ${(12 + Math.random() * 9).toFixed(1)}ms`;
+        const ans = document.createElement('div');
+        ans.style.marginTop = '0.85rem';
+        ans.style.color = '#ffffff';
+        ans.innerHTML = `<span style="color:#ffdd00;">// STEP 2: SYNTHESIZED OUTPUT</span><br>${responses[promptText] || "Processed across 96 attention heads."}`;
+        out.appendChild(ans);
+      }, words.length * 110 + 250);
+    }
+
+    function triggerRandomPrompt() {
+      const keys = Object.keys(responses);
+      const pick = keys[Math.floor(Math.random() * keys.length)];
+      runTokenizer(pick);
+    }
+  </script>
+</body>
+</html>
